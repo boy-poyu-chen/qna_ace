@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>健康 ACE 可動原型</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/uniopenappdesignsystem_5a6322/colors_and_type.css">
+<script src="ds/uniopenappdesignsystem_5a6322/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5A27F2}a:hover{color:#430DCC}
+button{font-family:inherit}
+.press{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.press:active{transform:scale(.98)}
+.qz{position:absolute;top:50%;left:50%;margin:-13px 0 0 -13px;opacity:0;animation:qzCycle 3.6s ease-in-out infinite}
+.qz-q{margin:-14px 0 0 -14px;animation-delay:0s}
+.qz-o{animation-delay:1.2s}
+.qz-x{animation-delay:2.4s}
+@keyframes qzCycle{0%{opacity:0;transform:scale(.5) rotate(-20deg)}6%{opacity:1;transform:scale(1.12) rotate(0)}11%{transform:scale(1)}30%{opacity:1;transform:scale(1)}36%{opacity:0;transform:scale(.5) rotate(20deg)}100%{opacity:0;transform:scale(.5)}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes riseIn{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes sheetIn{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.tdot{width:7px;height:7px;border-radius:999px;background:#714EFF;animation:blink 1.2s infinite}
+.tdot:nth-child(2){animation-delay:.2s}
+.tdot:nth-child(3){animation-delay:.4s}
+.hscroll{scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){.qz{animation:none}.qz-q{opacity:1}.tdot{animation:none;opacity:.7}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F5F5; font-family: 'Poppins', 'Noto Sans TC', sans-serif; color: #212121">
+
+<!-- ============ 1 健康 ACE 首頁 ============ -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: #F5F5F5">
+<div style="height: 844px; overflow-y: auto; box-sizing: border-box" class="hscroll">
+
+<div style="height: 56px; background: #FFFFFF; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box">
+<button type="button" onClick="{{ notInDemo }}" aria-label="返回" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: #212121; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<div style="flex-grow: 1; text-align: center; font-size: 18px; font-weight: 700; letter-spacing: 0.02em"><span style="color: #5A27F2">健康</span> <span style="color: #212121">ACE</span></div>
+<div style="width: 44px; height: 44px"></div>
+</div>
+
+<div style="padding: 12px 16px 0">
+<div style="background: #714EFF; border-radius: 20px; padding: 18px 18px 16px; position: relative; overflow: hidden; color: #FFFFFF; box-shadow: 0 6px 18px rgba(155,123,255,0.35)">
+<div aria-hidden="true" style="position: absolute; width: 200px; height: 200px; border-radius: 999px; background: #8660FF; right: -60px; top: -80px"></div>
+<div aria-hidden="true" style="position: absolute; width: 110px; height: 110px; border-radius: 999px; background: #5A27F2; right: 70px; top: 40px"></div>
+<span style="position: relative; display: block; font-size: 14px; font-weight: 700">健康行動值</span>
+<button type="button" onClick="{{ openQuiz }}" aria-label="快問快答" class="press" style="position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; border: none; padding: 0; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(52,0,172,0.28)">
+<svg class="qz qz-q" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 8.8a3.4 3.4 0 1 1 4.9 3.1c-1 .5-1.5 1.2-1.5 2.2v.6" stroke="#5A27F2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="18.6" r="1.6" fill="#5A27F2"></circle><path d="M19 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#EE660C"></path></svg>
+<svg class="qz qz-o" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="#5A27F2" stroke-width="3.2"></circle></svg>
+<svg class="qz qz-x" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#EE660C" stroke-width="3.4" stroke-linecap="round"></path></svg>
+</button>
+<div style="position: relative; display: flex; align-items: baseline; gap: 4px; margin-top: 4px">
+<span style="font-size: 40px; font-weight: 700; line-height: 1.15">{{ walletText }}</span>
+<span style="font-size: 15px; font-weight: 700">點</span>
+</div>
+<div style="position: relative; display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+{{ walletText }} 點將於 2027/01/31 到期
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px">
+<button type="button" onClick="{{ notInDemo }}" class="press" style="height: 48px; border-radius: 12px; background: #5A27F2; border: 1px solid rgba(255,255,255,0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v8h14v-8M12 8v12M12 8C10 4 6 4 6 6.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"></path></svg>
+兌換商品
+</button>
+<button type="button" onClick="{{ notInDemo }}" class="press" style="height: 48px; border: none; border-radius: 12px; background: #FFF0E5; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; color: #212121; font-size: 14px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE660C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg>
+我的ACE票券
+<span aria-label="3 張" style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #212121; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+</button>
+</div>
+</div>
+</div>
+
+<div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4">最新活動</h2>
+<div class="hscroll" style="margin-right: -16px; display: flex; gap: 10px; overflow-x: auto">
+<button type="button" onClick="{{ notInDemo }}" class="press" style="position: relative; width: 300px; height: 120px; flex-shrink: 0; border: none; border-radius: 20px; overflow: hidden; background: #FFF0E5; color: #212121; display: flex; align-items: center; padding: 0 20px; box-sizing: border-box; cursor: pointer; text-align: left">
+<span style="position: absolute; left: 0; top: 0; padding: 4px 12px; border-radius: 0 0 12px 0; background: #A00033; color: #FFFFFF; font-size: 12px; font-weight: 700">立即參加</span>
+<span style="position: absolute; right: 12px; top: 12px; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; color: #5A27F2; font-size: 12px; font-weight: 700">+50</span>
+<span style="font-size: 20px; font-weight: 700; line-height: 1.35; color: #430DCC; margin-top: 18px">蔬果佔一半<br>健康有保障</span>
+<span style="position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,0.6); color: #FFFFFF; font-size: 11px">1 / 4</span>
+</button>
+<button type="button" onClick="{{ notInDemo }}" class="press" style="position: relative; width: 300px; height: 120px; flex-shrink: 0; border: none; border-radius: 20px; overflow: hidden; background: #E7FDD2; color: #212121; display: flex; align-items: center; padding: 0 20px; box-sizing: border-box; cursor: pointer; text-align: left">
+<span style="font-size: 22px; font-weight: 700; color: #2B7E0D">三高蔬食</span>
+</button>
+</div>
+</div>
+
+<div style="padding: 24px 16px 108px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4">今日健康行動</h2>
+
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 2px 6px rgba(158,158,158,0.20)">
+<div style="background: #FFF0E5; padding: 10px 16px; display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DA5700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M12 16.5s-4-2.4-4-5.3a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.3c0 2.9-4 5.3-4 5.3z"></path></svg>
+<span style="font-size: 16px; font-weight: 700">Active 動態生活</span>
+</div>
+<div style="padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 700">今日步數</span>
+<span style="font-size: 14px; color: #616161"><span style="font-size: 22px; font-weight: 700; color: #212121">2,113</span> / 5,000 步</span>
+</div>
+<span aria-hidden="true" style="width: 1px; height: 44px; background: #E0E0E0"></span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 700">打卡門市</span>
+<span style="font-size: 14px; color: #616161"><span style="font-size: 22px; font-weight: 700; color: #212121">0</span> / 1 間</span>
+</div>
+<button type="button" onClick="{{ notInDemo }}" aria-label="查看動態生活" style="width: 44px; height: 44px; flex-shrink: 0; border: none; padding: 0; border-radius: 999px; background: #424242; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+</div>
+<span style="font-size: 12px; color: #616161">每天走滿 5,000 步，到門市完成打卡，就能獲得行動值！</span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 2px 6px rgba(158,158,158,0.20)">
+<div style="background: #FFE5E7; padding: 10px 16px; display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CF001F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M6 12h3l1.5-3 3 6 1.5-3h3"></path></svg>
+<span style="font-size: 16px; font-weight: 700">Control 健康管理</span>
+</div>
+<div style="padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 700">最新測量</span>
+<span style="font-size: 14px; color: #616161"><span style="font-size: 22px; font-weight: 700; color: #212121">122 / 55</span> mmHg</span>
+</div>
+<button type="button" onClick="{{ notInDemo }}" aria-label="查看健康管理" style="width: 44px; height: 44px; border: none; padding: 0; border-radius: 999px; background: #424242; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+</div>
+<span style="font-size: 12px; color: #616161">持續紀錄健康數據，能幫助你更了解自己的健康狀態！</span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 2px 6px rgba(158,158,158,0.20)">
+<div style="background: #E7FDD2; padding: 10px 16px; display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B7E0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"></path></svg>
+<span style="font-size: 16px; font-weight: 700">Eat 均衡飲食</span>
+</div>
+<button type="button" onClick="{{ openChat }}" style="width: 100%; border: none; background: transparent; padding: 14px 16px 16px; display: flex; align-items: center; gap: 12px; color: #212121; cursor: pointer; text-align: left; box-sizing: border-box">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="font-size: 14px; font-weight: 700">AI 飲食小幫手</span>
+<sc-if value="{{ chatNotDone }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #B3EE6B; color: #212121">NEW</span>
+</sc-if>
+<sc-if value="{{ chatDone }}">
+<span style="font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #E7FDD2; color: #0D6408">今日已完成</span>
+</sc-if>
+</div>
+<span style="font-size: 13px; line-height: 1.5; color: #616161">{{ eatDesc }}</span>
+</div>
+<span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: #424242; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</span>
+</button>
+</div>
+
+</div>
+</div>
+
+<nav aria-label="健康 ACE 導覽" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-radius: 24px 24px 0 0; box-shadow: 0 -4px 16px rgba(66,66,66,0.10); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding: 10px 4px 0; box-sizing: border-box">
+<button type="button" aria-current="page" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #5A27F2; font-size: 12px; font-weight: 700; cursor: pointer">
+<span style="width: 40px; height: 28px; border-radius: 10px; background: #F0ECFF; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"></rect><rect x="13" y="4" width="7" height="5" rx="1.5"></rect><rect x="13" y="11" width="7" height="9" rx="1.5"></rect><rect x="4" y="15" width="7" height="5" rx="1.5"></rect></svg>
+</span>
+總覽
+</button>
+<button type="button" onClick="{{ notInDemo }}" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #424242; font-size: 12px; cursor: pointer">
+<span style="height: 28px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"></path></svg></span>
+動態生活
+</button>
+<button type="button" onClick="{{ notInDemo }}" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #424242; font-size: 12px; margin-top: -30px; cursor: pointer">
+<span style="width: 58px; height: 58px; border-radius: 999px; background: #714EFF; border: 4px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(155,123,255,0.35)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"></circle><path d="M9 21l2.5-6 3 3v3M8 12l2.5-4 3.5 1 2 3h3M10.5 8L7 10v3"></path></svg>
+</span>
+健走地圖
+</button>
+<button type="button" onClick="{{ notInDemo }}" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #424242; font-size: 12px; cursor: pointer">
+<span style="height: 28px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M6 12h3l1.5-3 3 6 1.5-3h3"></path></svg></span>
+健康管理
+</button>
+<button type="button" onClick="{{ notInDemo }}" style="border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #424242; font-size: 12px; cursor: pointer">
+<span style="height: 28px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"></path></svg></span>
+挑戰
+</button>
+</nav>
+</div>
+</sc-if>
+
+<!-- ============ 2 / 3 AI 飲食小幫手 ============ -->
+<sc-if value="{{ isChat }}">
+<div style="position: absolute; inset: 0; background: #FAFAFA; display: flex; flex-direction: column">
+
+<div style="height: 60px; flex-shrink: 0; background: #FFFFFF; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; border-bottom: 1px solid #E0E0E0">
+<button type="button" onClick="{{ goHome }}" aria-label="返回健康 ACE" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: #212121; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 1px">
+<span style="font-size: 16px; font-weight: 700">AI 飲食小幫手</span>
+<span style="font-size: 11px; color: #616161">每日任務 · 完成可得 +5 健康行動值</span>
+</div>
+<div style="width: 44px; height: 44px"></div>
+</div>
+
+<sc-if value="{{ chatNotDone }}" hint-placeholder-val="{{ true }}">
+<div style="flex-shrink: 0; background: #F0ECFF; padding: 10px 16px; display: flex; align-items: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#430DCC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1" fill="#430DCC"></circle></svg>
+<span style="flex-grow: 1; font-size: 12px; color: #430DCC"><span style="font-weight: 700">今日任務</span>：聊到 AI 推薦商品就完成</span>
+<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; color: #430DCC">進行中</span>
+</div>
+</sc-if>
+<sc-if value="{{ chatDone }}">
+<div style="flex-shrink: 0; background: #E7FDD2; padding: 10px 16px; display: flex; align-items: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D6408" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+<span style="flex-grow: 1; font-size: 12px; color: #0D6408"><span style="font-weight: 700">今日任務</span>：AI 已推薦商品</span>
+<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; color: #0D6408">已完成</span>
+</div>
+</sc-if>
+
+<div class="hscroll" style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse">
+<div aria-live="polite" style="margin-bottom: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="5">
+<sc-if value="{{ m.isTime }}">
+<span style="align-self: center; font-size: 11px; color: #616161; background: #EEEEEE; padding: 2px 10px; border-radius: 999px">{{ m.text }}</span>
+</sc-if>
+<sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: flex-start; animation: riseIn .24s cubic-bezier(.2,.8,.2,1)">
+<span aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; background: #714EFF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M11 2l2 6.2L19 10l-6 1.9L11 18l-2-6.1L3 10l6-1.8z"></path><path d="M19 15l.9 2.4L22 18l-2.1.7L19 21l-.9-2.3L16 18l2.1-.6z"></path></svg>
+</span>
+<p style="margin: 0; max-width: 270px; background: #FFFFFF; border-radius: 4px 16px 16px 16px; padding: 10px 14px; font-size: 15px; line-height: 1.55; box-shadow: 0 1px 2px rgba(66,66,66,0.08)">{{ m.text }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ m.isUser }}">
+<p style="margin: 0; align-self: flex-end; max-width: 260px; background: #714EFF; color: #FFFFFF; border-radius: 16px 4px 16px 16px; padding: 10px 14px; font-size: 15px; line-height: 1.55; animation: riseIn .2s ease-out">{{ m.text }}</p>
+</sc-if>
+<sc-if value="{{ m.isProducts }}">
+<div style="display: flex; flex-direction: column; gap: 8px; animation: riseIn .3s cubic-bezier(.2,.8,.2,1)">
+<div class="hscroll" style="margin-left: 40px; margin-right: -16px; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; padding-right: 16px">
+<sc-for list="{{ m.items }}" as="p" hint-placeholder-count="3">
+<div style="width: 150px; flex-shrink: 0; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px rgba(158,158,158,0.20); display: flex; flex-direction: column">
+<button type="button" onClick="{{ p.open }}" aria-label="查看{{ p.name }}詳情" style="height: 100px; border: none; padding: 0; background: {{ p.tint }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{ p.ink }}; font-size: 11px; cursor: pointer">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+商品圖
+</button>
+<div style="padding: 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 4px; flex-wrap: wrap">
+<sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2">
+<span style="font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #E7FDD2; color: #0D6408">{{ t }}</span>
+</sc-for>
+</div>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.35">{{ p.name }}</span>
+<span style="font-size: 14px; font-weight: 700; color: #5A27F2">NT$ {{ p.price }}</span>
+<button type="button" onClick="{{ p.open }}" class="press" style="height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1.5px solid #714EFF; border-radius: 999px; background: #FFFFFF; color: #5A27F2; font-size: 13px; font-weight: 700; cursor: pointer">查看商品<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+<span style="margin-left: 40px; font-size: 11px; line-height: 1.45; color: #616161">AI 建議僅供參考，不能取代醫師或營養師的專業意見。</span>
+</div>
+</sc-if>
+</sc-for>
+
+<sc-if value="{{ typing }}">
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<span aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; background: #714EFF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M11 2l2 6.2L19 10l-6 1.9L11 18l-2-6.1L3 10l6-1.8z"></path><path d="M19 15l.9 2.4L22 18l-2.1.7L19 21l-.9-2.3L16 18l2.1-.6z"></path></svg>
+</span>
+<div role="status" aria-label="AI 正在輸入" style="background: #FFFFFF; border-radius: 4px 16px 16px 16px; padding: 14px 16px; display: flex; gap: 5px; box-shadow: 0 1px 2px rgba(66,66,66,0.08)">
+<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<sc-if value="{{ showReplies }}" hint-placeholder-val="{{ true }}">
+<div style="flex-shrink: 0; padding: 8px 16px 10px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ replies }}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{ r.pick }}" class="press" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #714EFF; background: #FFFFFF; color: #5A27F2; font-size: 14px; font-weight: 700; cursor: pointer">{{ r.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<form onSubmit="{{ submit }}" style="flex-shrink: 0; margin: 0; background: #FFFFFF; border-top: 1px solid #E0E0E0; padding: 10px 16px 28px; display: flex; align-items: center; gap: 10px">
+<label for="proto-msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">訊息</label>
+<input id="proto-msg" type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="{{ placeholder }}" autocomplete="off" style="flex-grow: 1; min-width: 0; height: 44px; box-sizing: border-box; border: none; border-radius: 999px; background: #F5F5F5; padding: 0 16px; font-size: 15px; font-family: inherit; color: #212121">
+<button type="submit" aria-label="送出" class="press" style="width: 44px; height: 44px; flex-shrink: 0; border: none; border-radius: 999px; background: #714EFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"></path><path d="M11.5 13.5L20 4"></path></svg>
+</button>
+</form>
+
+<!-- 3-1 商品詳情 -->
+<sc-if value="{{ sheetOpen }}">
+<div style="position: absolute; inset: 0; z-index: 20">
+<button type="button" onClick="{{ closeSheet }}" aria-label="關閉商品詳情" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(33,33,33,0.55); cursor: pointer"></button>
+<div role="dialog" aria-label="{{ sp.name }} 商品詳情" style="position: absolute; left: 0; right: 0; top: 88px; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; animation: sheetIn .32s cubic-bezier(.2,.8,.2,1)">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 999px; background: #E0E0E0; flex-shrink: 0"></span>
+<div class="hscroll" style="flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ sp.tags }}" as="t" hint-placeholder-count="2">
+<span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #E7FDD2; color: #0D6408">{{ t }}</span>
+</sc-for>
+</div>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3">{{ sp.name }}</h1>
+<span style="font-size: 16px; font-weight: 700; color: #5A27F2">NT$ {{ sp.price }}</span>
+</div>
+<button type="button" onClick="{{ closeSheet }}" aria-label="關閉" style="width: 44px; height: 44px; flex-shrink: 0; border: none; padding: 0; border-radius: 999px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; color: #424242; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<div role="img" aria-label="商品圖片預留位置" style="height: 180px; flex-shrink: 0; border-radius: 16px; background: {{ sp.tint }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: {{ sp.ink }}; font-size: 12px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+商品圖
+</div>
+
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #424242">{{ sp.why }}</p>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #616161">每份營養</h2>
+<button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreExpanded }}" style="height: 44px; margin: -12px -8px -12px 0; padding: 0 8px; border: none; background: transparent; display: flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 700; color: #5A27F2; cursor: pointer">
+{{ moreLabel }}
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ chevronStyle }}"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F5F5F5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #616161">熱量</span>
+<span style="font-size: 17px; font-weight: 700">{{ sp.kcal }} <span style="font-size: 12px; font-weight: 500; color: #616161">kcal</span></span>
+</div>
+<div style="background: #F5F5F5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #616161">蛋白質</span>
+<span style="font-size: 17px; font-weight: 700">{{ sp.protein }} <span style="font-size: 12px; font-weight: 500; color: #616161">g</span></span>
+</div>
+<div style="background: #F5F5F5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #616161">碳水化合物</span>
+<span style="font-size: 17px; font-weight: 700">{{ sp.carbs }} <span style="font-size: 12px; font-weight: 500; color: #616161">g</span></span>
+</div>
+</div>
+<sc-if value="{{ moreOpen }}">
+<div style="border: 1px solid #E0E0E0; border-radius: 12px; padding: 4px 14px; display: flex; flex-direction: column">
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #F5F5F5; font-size: 14px"><span style="color: #616161">脂肪</span><span style="font-weight: 700">{{ sp.fat }} g</span></div>
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #F5F5F5; font-size: 14px"><span style="color: #616161; padding-left: 12px">飽和脂肪</span><span style="font-weight: 700">{{ sp.sat }} g</span></div>
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #F5F5F5; font-size: 14px"><span style="color: #616161; padding-left: 12px">反式脂肪</span><span style="font-weight: 700">{{ sp.trans }} g</span></div>
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #F5F5F5; font-size: 14px"><span style="color: #616161">糖</span><span style="font-weight: 700">{{ sp.sugar }} g</span></div>
+<div style="height: 36px; display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span style="color: #616161">鈉</span><span style="font-weight: 700">{{ sp.sodium }} mg</span></div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex-grow: 1; font-size: 13px; color: #616161">這個推薦適合你嗎？</span>
+<button type="button" onClick="{{ pickUp }}" aria-pressed="{{ upPressed }}" style="{{ upStyle }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"></path></svg>
+多推薦
+</button>
+<button type="button" onClick="{{ pickDown }}" aria-pressed="{{ downPressed }}" style="{{ downStyle }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-3-2l1-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17"></path></svg>
+少推薦
+</button>
+</div>
+<sc-if value="{{ showThanks }}">
+<span style="align-self: flex-end; font-size: 12px; color: #616161">{{ thanksText }}</span>
+</sc-if>
+</div>
+
+<button type="button" onClick="{{ openWeb }}" class="press" style="height: 48px; flex-shrink: 0; border: none; border-radius: 999px; background: #714EFF; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(155,123,255,0.35); display: flex; align-items: center; justify-content: center; gap: 6px">查看商品網頁<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<!-- ============ 4 快問快答 ============ -->
+<sc-if value="{{ isQuiz }}">
+<div style="position: absolute; inset: 0; background: #F4F2FB; color: #2B2833; padding: 16px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column">
+
+<!-- 4-0 快問快答首頁 -->
+<sc-if value="{{ qHome }}" hint-placeholder-val="{{ true }}">
+<div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" onClick="{{ goHome }}" aria-label="返回健康 ACE" style="width: 44px; height: 44px; margin-left: -12px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: #2B2833; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; font-weight: 700; letter-spacing: 0.02em">快問快答</h1>
+<span style="background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px">今日剩餘 {{ remaining }} 題</span>
+</div>
+
+<div style="border-radius: 18px; background: #6D3FE0; padding: 18px 20px; box-shadow: 0 8px 20px rgba(124,77,255,0.25); display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 180px; height: 180px; border-radius: 999px; background: #7C4DFF; right: -50px; top: -70px"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 2px; color: #FFFFFF">
+<span style="font-size: 13px; font-weight: 500">健康行動值</span>
+<div style="display: flex; align-items: baseline; gap: 4px">
+<span style="font-size: 38px; font-weight: 700; line-height: 1.1">{{ walletText }}</span>
+<span style="font-size: 14px; font-weight: 500">點</span>
+</div>
+</div>
+<div style="position: relative; background: rgba(255,255,255,0.2); border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 500">連續達成</span>
+<span style="font-size: 22px; font-weight: 700; line-height: 1.1">{{ streak }} 天</span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 10px rgba(80,50,160,0.06); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">玩法</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 24px; height: 24px; border-radius: 8px; background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span>
+<span style="font-size: 14px; font-weight: 500; color: #5E5A70; line-height: 1.6">每天只能答 {{ dailyLimit }} 題是非題，全對就完賽。</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 24px; height: 24px; border-radius: 8px; background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span>
+<span style="font-size: 14px; font-weight: 500; color: #5E5A70; line-height: 1.6">每題只有 {{ seconds }} 秒，時間到就算答錯。</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 24px; height: 24px; border-radius: 8px; background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span>
+<span style="font-size: 14px; font-weight: 500; color: #5E5A70; line-height: 1.6">{{ wrongRuleText }}</span>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 10px rgba(80,50,160,0.06); padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">本週挑戰</h2>
+<span style="font-size: 13px; font-weight: 500; color: #5E5A70">{{ weekDone }} / 7 天</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px">
+<span style="font-size: 11px; font-weight: 500; color: #5E5A70">{{ d.label }}</span>
+<sc-if value="{{ d.done }}" hint-placeholder-val="{{ true }}">
+<span style="width: 26px; height: 26px; border-radius: 999px; background: #6D3FE0; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="已完成"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+</sc-if>
+<sc-if value="{{ d.today }}">
+<span style="width: 26px; height: 26px; border-radius: 999px; background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">今</span>
+</sc-if>
+<sc-if value="{{ d.future }}">
+<span style="width: 26px; height: 26px; border-radius: 999px; background: #F0EEF7"></span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ start }}" class="press" style="height: 52px; flex-shrink: 0; border: none; border-radius: 14px; background: #6D3FE0; color: #FFFFFF; font-size: 17px; font-weight: 700; letter-spacing: 2px; cursor: pointer; box-shadow: 0 6px 16px rgba(124,77,255,0.28)">開始挑戰</button>
+<span style="text-align: center; font-size: 12px; font-weight: 500; color: #5E5A70">每日 00:00 重置題數</span>
+</div>
+</sc-if>
+
+<!-- 4-1 倒數 -->
+<sc-if value="{{ qReady }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+<span style="font-size: 15px; font-weight: 500; color: #5E5A70; letter-spacing: 2px">準 備 好 了 嗎</span>
+<div key="{{ readyNum }}" style="width: 196px; height: 196px; border-radius: 999px; background: #6D3FE0; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px rgba(124,77,255,0.32); animation: popIn .4s cubic-bezier(.215,.61,.355,1)">
+<span style="font-size: 112px; font-weight: 700; color: #FFFFFF; line-height: 1">{{ readyNum }}</span>
+</div>
+<span style="background: #FFFFFF; border-radius: 12px; padding: 12px 22px; box-shadow: 0 2px 10px rgba(80,50,160,0.06); font-size: 13px; font-weight: 500; color: #5E5A70">共 {{ dailyLimit }} 題 · 每題 {{ seconds }} 秒</span>
+<button type="button" onClick="{{ quitQuiz }}" style="height: 44px; padding: 0 16px; border: none; background: transparent; color: #5E5A70; font-size: 13px; cursor: pointer">放棄挑戰</button>
+</div>
+</sc-if>
+
+<!-- 4-2 作答 -->
+<sc-if value="{{ qPlay }}">
+<div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 500; color: #5E5A70">第 <span style="font-size: 17px; font-weight: 700; color: #2B2833">{{ qNum }}</span> / {{ dailyLimit }} 題</span>
+<span style="background: #EDE7FF; color: #5A27F2; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px">本局 {{ roundPoints }} 點</span>
+</div>
+
+<div style="display: flex; gap: 4px">
+<sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
+<span style="height: 5px; flex: 1; border-radius: 3px; background: {{ dot.color }}"></span>
+</sc-for>
+</div>
+
+<div style="display: flex; justify-content: center; padding: 2px 0">
+<div style="position: relative; width: 96px; height: 96px; animation: {{ ringAnim }}">
+<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; inset: 0">
+<circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="{{ ringTrack }}" stroke-width="10"></circle>
+<circle cx="60" cy="60" r="52" fill="none" stroke="{{ ringColor }}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="{{ ringOffset }}" transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.2s linear"></circle>
+</svg>
+<div role="timer" aria-label="剩餘 {{ secLeft }} 秒" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+<span style="font-size: 36px; font-weight: 700; line-height: 1; color: {{ secColor }}">{{ secLeft }}</span>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 10px rgba(80,50,160,0.06); padding: 20px; flex-grow: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+<span style="align-self: flex-start; background: #F5F2FF; color: #5A27F2; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 4px 10px; border-radius: 8px">是非題</span>
+<span style="font-size: 20px; font-weight: 700; line-height: 1.55; text-wrap: pretty">{{ qText }}</span>
+</div>
+
+<sc-if value="{{ showCorrect }}">
+<div aria-live="polite" style="background: #F0FAF2; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; animation: riseIn .2s ease-out">
+<span style="font-size: 15px; font-weight: 700; color: #1E7D45">答對！＋{{ pointsPerCorrect }} 點</span>
+<span style="font-size: 12px; font-weight: 500; color: #1E7D45">{{ explain }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ showWrong }}">
+<div aria-live="polite" style="background: #FDEFEE; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; animation: shake .3s ease-in-out">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 15px; font-weight: 700; color: #CF1322">{{ wrongLabel }}</span>
+<span style="font-size: 12px; font-weight: 500; color: #A1525A">正解：{{ answerLabel }}</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: #7A2E35; line-height: 1.6; text-wrap: pretty">{{ hint }}</span>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button type="button" onClick="{{ answerTrue }}" aria-label="是" class="press" style="height: 150px; border: 2px solid #C3E6CF; background: #EEFAF2; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(30,125,69,0.06)">
+<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25" stroke="#1E7D45" stroke-width="9"></circle></svg>
+<span style="font-size: 18px; font-weight: 700; color: #2B2833; letter-spacing: 4px">是</span>
+</button>
+<button type="button" onClick="{{ answerFalse }}" aria-label="非" class="press" style="height: 150px; border: 2px solid #F8D3B8; background: #FFF3EA; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(170,80,20,0.06)">
+<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12 L52 52 M52 12 L12 52" stroke="#B8480C" stroke-width="9" stroke-linecap="round"></path></svg>
+<span style="font-size: 18px; font-weight: 700; color: #2B2833; letter-spacing: 4px">非</span>
+</button>
+</div>
+</div>
+</sc-if>
+
+<!-- 4-3 結算 -->
+<sc-if value="{{ qResult }}">
+<div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<span style="background: {{ resultColor }}; color: #FFFFFF; font-size: 14px; font-weight: 700; letter-spacing: 1px; padding: 7px 18px; border-radius: 999px">{{ resultTitle }}</span>
+<div style="display: flex; align-items: baseline; gap: 6px; animation: popIn .4s cubic-bezier(.215,.61,.355,1)">
+<span style="font-size: 82px; font-weight: 700; line-height: 1; color: #6D3FE0">{{ claimable }}</span>
+<span style="font-size: 20px; font-weight: 700">點</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: #5E5A70">{{ resultSub }}</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 10px rgba(80,50,160,0.06); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 13px; font-weight: 500; color: #5E5A70">答對題數</span>
+<span style="font-size: 15px; font-weight: 700">{{ roundPoints }} / {{ dailyLimit }} 題</span>
+</div>
+<button type="button" onClick="{{ claim }}" class="press" style="height: 52px; flex-shrink: 0; border: none; border-radius: 14px; background: #6D3FE0; color: #FFFFFF; font-size: 17px; font-weight: 700; letter-spacing: 1px; cursor: pointer; box-shadow: 0 6px 16px rgba(124,77,255,0.28)">領取 {{ claimable }} 點</button>
+</div>
+</sc-if>
+
+<!-- 4-4 今日完成 -->
+<sc-if value="{{ qLocked }}">
+<div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center">
+<button type="button" onClick="{{ goHome }}" aria-label="返回健康 ACE" style="width: 44px; height: 44px; margin-left: -12px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; color: #2B2833; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.02em">快問快答</h1>
+</div>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 999px; background: #6D3FE0; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(124,77,255,0.28)">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</span>
+<span style="font-size: 20px; font-weight: 700">今日挑戰完成</span>
+<span style="font-size: 13px; font-weight: 500; color: #5E5A70; text-align: center; line-height: 1.7">行動值已入帳<br>明天 00:00 再回來答題</span>
+<div style="background: #6D3FE0; border-radius: 16px; padding: 16px 38px; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 8px 20px rgba(124,77,255,0.25); color: #FFFFFF">
+<span style="font-size: 12px; font-weight: 500">健康行動值</span>
+<div style="display: flex; align-items: baseline; gap: 4px">
+<span style="font-size: 34px; font-weight: 700; line-height: 1.2">{{ walletText }}</span>
+<span style="font-size: 13px; font-weight: 500">點</span>
+</div>
+</div>
+</div>
+<button type="button" onClick="{{ goHome }}" class="press" style="height: 52px; flex-shrink: 0; border: none; border-radius: 14px; background: #6D3FE0; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(124,77,255,0.28)">回健康 ACE</button>
+<button type="button" onClick="{{ resetQuiz }}" class="press" style="height: 48px; flex-shrink: 0; border: 2px solid #E0D8FF; border-radius: 14px; background: #FFFFFF; color: #5A27F2; font-size: 15px; font-weight: 700; cursor: pointer">重新示範（Demo）</button>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<!-- Toast -->
+<sc-if value="{{ showToast }}">
+<div role="status" style="position: absolute; left: 24px; right: 24px; bottom: 104px; z-index: 50; display: flex; justify-content: center; pointer-events: none">
+<span style="background: rgba(33,33,33,0.92); color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 999px; box-shadow: 0 4px 12px rgba(66,66,66,0.20); animation: riseIn .2s ease-out">{{ toast }}</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"dailyLimit":{"editor":"int","default":5,"min":3,"max":10,"unit":"題","section":"快問快答規則"},"seconds":{"editor":"int","default":10,"min":5,"max":20,"unit":"秒","section":"快問快答規則"},"pointsPerCorrect":{"editor":"int","default":1,"min":1,"max":10,"unit":"點","section":"快問快答規則"},"wrongPolicy":{"editor":"enum","default":"保留全部","options":["保留全部","打五折","全部歸零"],"section":"快問快答規則"},"replyDelay":{"editor":"int","default":1200,"min":300,"max":3000,"step":100,"unit":"ms","section":"AI 對話"},"resetChat":{"editor":"boolean","default":false,"section":"AI 對話"}}'>
+/* ---------- Mock 資料（Demo 用，非正式商品與營養數據） ---------- */
+const PRODUCTS = {
+  oat:      { name: "無糖高纖燕麥飲", price: 35, tags: ["低糖", "高纖"], tint: "#FFF0E5", ink: "#B04600", kcal: 120, protein: 4, carbs: 20, fat: 2.5, sat: 0.4, trans: 0, sugar: 0, sodium: 85, why: "燕麥的水溶性纖維可延緩血糖上升，無加糖配方適合下午解饞。" },
+  yogurt:   { name: "希臘式無糖優格", price: 49, tags: ["無加糖", "高蛋白"], tint: "#F0ECFF", ink: "#430DCC", kcal: 110, protein: 10, carbs: 6, fat: 4.8, sat: 3.1, trans: 0, sugar: 5.2, sodium: 55, why: "高蛋白、無額外加糖，口感濃郁，嘴饞時能延長飽足感。" },
+  nuts:     { name: "原味堅果綜合包", price: 39, tags: ["低 GI"], tint: "#E7FDD2", ink: "#0D6408", kcal: 165, protein: 5, carbs: 6, fat: 14, sat: 1.4, trans: 0, sugar: 1.2, sodium: 2, why: "無調味堅果富含好油脂，一小包剛好是一份，避免吃過量。" },
+  edamame:  { name: "鹽味毛豆莢", price: 45, tags: ["高蛋白", "高纖"], tint: "#E7FDD2", ink: "#0D6408", kcal: 130, protein: 11, carbs: 9, fat: 5.5, sat: 0.8, trans: 0, sugar: 2, sodium: 210, why: "想吃鹹的又要顧血糖，毛豆蛋白質和纖維都高，比洋芋片更耐餓。" },
+  egg:      { name: "滷茶葉蛋（2 入）", price: 26, tags: ["高蛋白"], tint: "#FFF0E5", ink: "#B04600", kcal: 150, protein: 13, carbs: 1.5, fat: 10, sat: 3.2, trans: 0, sugar: 0.6, sodium: 420, why: "幾乎不含碳水，對血糖影響小；鈉含量稍高，一天一份就好。" },
+  seaweed:  { name: "低鈉烤海苔", price: 29, tags: ["低鈉", "低卡"], tint: "#F0ECFF", ink: "#430DCC", kcal: 25, protein: 2, carbs: 1.5, fat: 1.2, sat: 0.2, trans: 0, sugar: 0.3, sodium: 60, why: "熱量很低又有鹹香，適合嘴饞想咬點東西的時候。" },
+  greentea: { name: "無糖綠茶", price: 25, tags: ["無糖", "0 熱量"], tint: "#E7FDD2", ink: "#0D6408", kcal: 0, protein: 0, carbs: 0, fat: 0, sat: 0, trans: 0, sugar: 0, sodium: 10, why: "零熱量、不影響血糖；含咖啡因，傍晚後建議少喝。" },
+  soymilk:  { name: "無糖豆漿", price: 28, tags: ["無糖", "高蛋白"], tint: "#FFF0E5", ink: "#B04600", kcal: 120, protein: 11, carbs: 5, fat: 6, sat: 1, trans: 0, sugar: 1, sodium: 30, why: "植物性蛋白質來源，喝起來有飽足感，可取代含糖飲料。" },
+  sparkle:  { name: "檸檬風味氣泡水", price: 30, tags: ["無糖", "0 熱量"], tint: "#F0ECFF", ink: "#430DCC", kcal: 0, protein: 0, carbs: 0, fat: 0, sat: 0, trans: 0, sugar: 0, sodium: 15, why: "氣泡口感能滿足想喝飲料的感覺，沒有糖負擔。" },
+};
+
+const SETS = {
+  sweet: { label: "想吃甜的", reply: "想吃甜又顧血糖，可以選低糖、高纖的點心，搭配無糖茶。幫你挑了幾樣：", items: ["oat", "yogurt", "nuts"] },
+  salty: { label: "想吃鹹的", reply: "想吃鹹的，可以挑高蛋白、鈉含量較低的點心，比洋芋片更有飽足感：", items: ["edamame", "egg", "seaweed"] },
+  drink: { label: "喝飲料就好", reply: "下午想喝點東西，選無糖飲品最不影響血糖。這幾款都很適合：", items: ["greentea", "soymilk", "sparkle"] },
+};
+
+function welcomeMsgs() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
+  return [
+    { kind: "time", text: "今天 " + hh + ":" + mm },
+    { kind: "ai", text: "嗨！我是 AI 飲食小幫手。今天吃了什麼、想怎麼吃比較健康，或想找適合的點心飲料，都可以問我。" },
+  ];
+}
+
+/* 一般問答（不推薦商品）的 mock 回覆 */
+const ANSWERS = [
+  { re: /血糖|糖尿|甜/, text: "控制血糖可以先從三件事開始：主食換成全穀雜糧、每餐先吃菜再吃肉和飯、飲料改成無糖。想吃點心時記得看份量。" },
+  { re: /便當|午餐|晚餐|外食/, text: "外食便當可以先吃青菜，再吃肉和飯，飯吃七分滿；炸物去皮、少淋滷汁，就能少掉不少油和鈉。" },
+  { re: /熱量|減重|瘦|卡路里/, text: "想控制熱量，可以用「蔬果佔一半」原則：餐盤一半蔬果、四分之一全穀雜糧、四分之一豆魚蛋肉。" },
+  { re: /蛋白質|肌肉|增肌/, text: "一般成人每公斤體重約需 1 公克蛋白質，每餐分配一份豆魚蛋肉類，比集中在晚餐吃更好吸收。" },
+  { re: /血壓|鈉|鹽/, text: "顧血壓最重要的是減鈉：少喝湯、少沾醬，加工食品看營養標示，一天鈉攝取盡量不超過 2,400 毫克。" },
+  { re: /步|運動|走路/, text: "今天已經走了 2,113 步，再走約 3,000 步就達標。飯後散步 15 分鐘，對穩定血糖也很有幫助。" },
+];
+const DEFAULT_ANSWER = "了解！你可以跟我說今天吃了什麼，或想注意血糖、熱量、血壓，我會給你建議；想找點心飲料也可以直接請我推薦。";
+
+const RECO_INTENT = /推薦|想吃|想喝|吃什麼|喝什麼|嘴饞|點心|零食|餓|來點|甜的|鹹的|飲料就好|有什麼可以/;
+
+const SUGGESTIONS = ["推薦下午點心", "便當怎麼吃比較健康？", "想控制血糖要注意什麼？", "想吃鹹的", "喝飲料就好"];
+
+const QUESTIONS = [
+  { t: "蔬果佔一半餐盤飲食，是兼顧健康及地球永續的懶人減重法。", a: true, e: "蔬果多一半", h: "蔬果熱量低、纖維高又有飽足感，多吃植物性食物也能減少碳排放，是對身體和地球都好的選擇。" },
+  { t: "南瓜、玉米、蓮藕、毛豆都是蔬菜。", a: false, e: "分類要看清", h: "南瓜、玉米、蓮藕屬於全穀雜糧類，毛豆屬於豆魚蛋肉類，都不算蔬菜。" },
+  { t: "蔬果佔一半飲食就是要吃素。", a: false, e: "不必吃素", h: "蔬果佔餐盤一半，另一半仍可搭配全穀雜糧與豆魚蛋肉類，不需要完全吃素。" },
+  { t: "早餐搭配蛋白質，比只吃麵包更能延長飽足感。", a: true, e: "蛋白質耐餓", h: "蛋白質消化較慢，能穩定血糖、延長飽足感，早餐可加顆蛋或一杯無糖豆漿。" },
+  { t: "水果含天然糖分，所以吃再多都不會影響血糖。", a: false, e: "份量仍需控制", h: "水果的果糖一樣會影響血糖，建議每天約 2–4 份，一份約一個拳頭大。" },
+  { t: "一天走滿 8000 步，已達成多數成人的日常活動量建議。", a: true, e: "8000 步是好目標", h: "研究顯示每日約 7000–8000 步即可顯著降低健康風險，是很實際的日常目標。" },
+  { t: "無糖茶飲和白開水一樣，喝多少都不影響睡眠。", a: false, e: "茶含咖啡因", h: "茶飲含有咖啡因，下午之後大量飲用可能影響入睡，補水仍以白開水為主。" },
+  { t: "睡前滑手機的藍光，會影響入睡的褪黑激素分泌。", a: true, e: "睡前放下手機", h: "藍光會抑制褪黑激素分泌，建議睡前 30–60 分鐘放下手機。" },
+  { t: "泡麵只要不喝湯，鈉含量就完全不必擔心。", a: false, e: "麵體也含鈉", h: "泡麵的麵體本身也含不少鈉，不喝湯只能減少部分攝取，仍建議少吃。" },
+  { t: "久坐每小時起身活動 3 分鐘，有助於降低代謝風險。", a: true, e: "起身動一動", h: "久坐會降低代謝，每小時起身走動、伸展幾分鐘，就能改善血液循環與血糖。" },
+];
+
+const WEEK = ["一", "二", "三", "四", "五", "六", "日"];
+const TODAY = 4; // mock：今天是週五，前四天已完成
+
+/* 計時：所有 setTimeout 都在使用者點擊的呼叫堆疊中一次排好（宿主會餓死在 timer callback 內新建的 timer）。
+   APP.inst 每次 render 重新指向目前的 instance，避免 remount 後找不到。 */
+const APP = { inst: null, beats: [], readyAt: 0, deadline: 0, pendingAt: 0, action: null, toastT: null, replyT: null };
+
+function fmt(n) { return Number(n).toLocaleString("en-US"); }
+
+class Component extends DCLogic {
+  state = {
+    screen: "home", wallet: 1055, pendingGain: 0, toast: "",
+    msgs: welcomeMsgs(), asked: [], typing: false, chatDone: false, draft: "", sheet: null, more: false, fb: {},
+    q: "home", readyNum: 3, qIndex: 0, left: 10000, points: 0, feedback: null, quizDone: false,
+  };
+
+  componentDidMount() { APP.inst = this; }
+  componentWillUnmount() { this.stopBeat(); }
+
+  get limit() { return Math.min(this.props.dailyLimit ?? 5, QUESTIONS.length); }
+  get secondsTotal() { return (this.props.seconds ?? 10) * 1000; }
+  get per() { return this.props.pointsPerCorrect ?? 1; }
+
+  /* ---------- 共用 ---------- */
+  flash(text) {
+    clearTimeout(APP.toastT);
+    this.setState({ toast: text });
+    APP.toastT = setTimeout(() => { const c = APP.inst; if (c) c.setState({ toast: "" }); }, 1800);
+  }
+
+  goHome = () => {
+    this.stopBeat();
+    const s = this.state;
+    const q = (s.q === "ready" || s.q === "play") ? "home" : s.q;
+    const gain = s.pendingGain;
+    this.setState({ screen: "home", sheet: null, more: false, q, pendingGain: 0 });
+    if (gain > 0) this.flash("健康行動值 +" + gain + " 點已入帳");
+  };
+
+  /* ---------- AI 對話 ---------- */
+  openChat = () => { APP.inst = this; this.setState({ screen: "chat" }); };
+
+  send(text) {
+    if (this.state.typing) return;
+    APP.inst = this;
+    this.setState({
+      msgs: this.state.msgs.concat([{ kind: "user", text }]),
+      asked: this.state.asked.concat([text]),
+      typing: true, draft: "",
+    });
+    clearTimeout(APP.replyT);
+    APP.replyT = setTimeout(() => { const c = APP.inst; if (c) c.reply(text); }, this.props.replyDelay ?? 1200);
+  }
+
+  reply(text) {
+    const s = this.state;
+    const patch = { typing: false };
+    let add;
+    if (RECO_INTENT.test(text)) {
+      const set = SETS[this.guessKey(text)];
+      add = [{ kind: "ai", text: set.reply }, { kind: "products", items: set.items }];
+      if (!s.chatDone) Object.assign(patch, { chatDone: true, wallet: s.wallet + 5, pendingGain: s.pendingGain + 5 });
+    } else {
+      const hit = ANSWERS.find((x) => x.re.test(text));
+      add = [{ kind: "ai", text: hit ? hit.text : DEFAULT_ANSWER }];
+    }
+    patch.msgs = s.msgs.concat(add);
+    this.setState(patch);
+  }
+
+  guessKey(text) {
+    if (/鹹|辣|洋芋|餅乾|鹽/.test(text)) return "salty";
+    if (/喝|飲|茶|咖啡|水/.test(text)) return "drink";
+    return "sweet";
+  }
+
+  submit = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const t = (this.state.draft || "").trim();
+    if (!t) return;
+    this.send(t);
+  };
+
+  resetChat = () => {
+    clearTimeout(APP.replyT);
+    this.setState({ msgs: welcomeMsgs(), asked: [], typing: false, chatDone: false, draft: "", sheet: null, more: false, fb: {} });
+  };
+
+  componentDidUpdate(prev) {
+    if (prev.resetChat !== this.props.resetChat) this.resetChat();
+  }
+
+  /* ---------- 快問快答（沿用原型的計時邏輯） ---------- */
+  openQuiz = () => { APP.inst = this; this.setState({ screen: "quiz", q: this.state.quizDone ? "locked" : "home" }); };
+
+  beat(spanMs) {
+    this.clearBeats();
+    const span = spanMs || this.secondsTotal + 12000;
+    for (let t = 200; t <= span; t += 200) {
+      APP.beats.push(setTimeout(() => { const c = APP.inst; if (c) c.onTick(); }, t));
+    }
+  }
+  clearBeats() { APP.beats.forEach(clearTimeout); APP.beats = []; }
+  stopBeat() { this.clearBeats(); APP.readyAt = 0; APP.deadline = 0; APP.pendingAt = 0; APP.action = null; }
+  after(ms, action) { APP.pendingAt = Date.now() + ms; APP.action = action; }
+
+  onTick() {
+    const now = Date.now();
+    if (APP.pendingAt && now >= APP.pendingAt) {
+      const action = APP.action;
+      APP.pendingAt = 0; APP.action = null;
+      if (action === "finish") this.finish();
+      else if (action === "next") this.nextQuestion();
+      return;
+    }
+    if (this.state.q === "ready" && APP.readyAt && now >= APP.readyAt) {
+      const n = this.state.readyNum - 1;
+      if (n > 0) { APP.readyAt = now + 800; this.setState({ readyNum: n }); return; }
+      APP.readyAt = 0;
+      APP.deadline = now + this.secondsTotal;
+      this.setState({ q: "play", left: this.secondsTotal });
+      return;
+    }
+    if (this.state.q === "play" && !this.state.feedback && APP.deadline) {
+      const left = APP.deadline - now;
+      if (left <= 0) {
+        APP.deadline = 0;
+        this.setState({ left: 0, feedback: "timeout" });
+        this.after(5000, "finish");
+        return;
+      }
+      this.setState({ left });
+    }
+  }
+
+  start = () => {
+    this.stopBeat();
+    APP.inst = this;
+    APP.readyAt = Date.now() + 800;
+    this.setState({ q: "ready", readyNum: 3, qIndex: 0, points: 0, feedback: null, left: this.secondsTotal });
+    this.beat(2600 + this.secondsTotal + 8000);
+  };
+
+  quitQuiz = () => { this.stopBeat(); this.setState({ q: "home", feedback: null, points: 0 }); };
+
+  answer(val) {
+    if (this.state.feedback || this.state.q !== "play") return;
+    const qq = QUESTIONS[this.state.qIndex];
+    APP.inst = this;
+    APP.deadline = 0;
+    if (qq.a !== val) {
+      this.setState({ feedback: "wrong" });
+      this.after(5000, "finish");
+      this.beat();
+      return;
+    }
+    this.setState({ feedback: "correct", points: this.state.points + 1 });
+    this.after(3000, "next");
+    this.beat();
+  }
+
+  nextQuestion() {
+    if (this.state.points >= this.limit) { this.finish(); return; }
+    APP.deadline = Date.now() + this.secondsTotal;
+    this.setState({ qIndex: this.state.qIndex + 1, feedback: null, left: this.secondsTotal });
+  }
+
+  finish() { this.stopBeat(); this.setState({ q: "result" }); }
+
+  claimablePoints() {
+    const raw = this.state.points * this.per;
+    const policy = this.props.wrongPolicy ?? "保留全部";
+    if (this.state.points >= this.limit) return raw;
+    if (policy === "打五折") return Math.floor(raw / 2);
+    if (policy === "全部歸零") return 0;
+    return raw;
+  }
+
+  claim = () => {
+    const gain = this.claimablePoints();
+    this.setState({ q: "locked", quizDone: true, wallet: this.state.wallet + gain, pendingGain: this.state.pendingGain + gain });
+  };
+
+  resetQuiz = () => {
+    this.stopBeat();
+    this.setState({ q: "home", quizDone: false, points: 0, qIndex: 0, feedback: null });
+  };
+
+  /* ---------- render ---------- */
+  renderVals() {
+    APP.inst = this;
+    const s = this.state, limit = this.limit;
+    const policy = this.props.wrongPolicy ?? "保留全部";
+
+    const msgs = s.msgs.map((m) => ({
+      text: m.text || "",
+      isTime: m.kind === "time", isAi: m.kind === "ai", isUser: m.kind === "user",
+      isProducts: m.kind === "products", isDone: m.kind === "done",
+      items: (m.items || []).map((id) => {
+        const p = PRODUCTS[id];
+        return {
+          name: p.name, price: p.price, tags: p.tags, tint: p.tint, ink: p.ink,
+          open: () => this.setState({ sheet: id, more: false }),
+        };
+      }),
+    }));
+
+    const replies = SUGGESTIONS.filter((t) => s.asked.indexOf(t) < 0).slice(0, 3).map((t) => ({ label: t, pick: () => this.send(t) }));
+
+    const sp = s.sheet ? PRODUCTS[s.sheet] : PRODUCTS.oat;
+    const fb = s.sheet ? s.fb[s.sheet] || null : null;
+    const btn = "height: 40px; padding: 0 14px; border-radius: 999px; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; box-sizing: border-box;";
+    const off = btn + " border: 1.5px solid #E0E0E0; background: #FFFFFF; color: #424242;";
+    const on = btn + " border: 1.5px solid #212121; background: #212121; color: #FFFFFF;";
+    const setFb = (v) => () => {
+      const next = Object.assign({}, s.fb);
+      next[s.sheet] = fb === v ? null : v;
+      this.setState({ fb: next });
+    };
+
+    const qq = QUESTIONS[Math.min(s.qIndex, QUESTIONS.length - 1)];
+    const secLeft = Math.max(0, Math.ceil(s.left / 1000));
+    const ratio = Math.max(0, Math.min(1, s.left / this.secondsTotal));
+    const urgent = secLeft <= 4;
+    const cleared = s.points >= limit;
+    const dots = Array.from({ length: limit }, (_, i) => ({
+      color: i < s.points ? "#6D3FE0" : (i === s.points && s.q === "play" ? "#C4AAFF" : "#E6E2F2"),
+    }));
+    const week = WEEK.map((label, i) => ({
+      label,
+      done: i < TODAY || (i === TODAY && s.quizDone),
+      today: i === TODAY && !s.quizDone,
+      future: i > TODAY,
+    }));
+
+    return {
+      isHome: s.screen === "home", isChat: s.screen === "chat", isQuiz: s.screen === "quiz",
+      walletText: fmt(s.wallet),
+      showToast: !!s.toast, toast: s.toast,
+      notInDemo: () => this.flash("此功能不在本次 Demo 範圍"),
+      goHome: this.goHome, openChat: this.openChat, openQuiz: this.openQuiz,
+
+      chatDone: s.chatDone, chatNotDone: !s.chatDone,
+      eatDesc: s.chatDone ? "今日任務已完成，+5 健康行動值已入帳" : "跟 AI 聊聊今天吃什麼，拿專屬健康美食推薦",
+      msgs, typing: s.typing, showReplies: !s.typing && replies.length > 0, replies,
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      placeholder: s.chatDone ? "還想問什麼嗎？" : "輸入訊息…",
+      submit: this.submit, resetChat: this.resetChat,
+
+      sheetOpen: !!s.sheet, sp,
+      closeSheet: () => this.setState({ sheet: null, more: false }),
+      openWeb: () => this.flash("將開啟商品網頁（Demo 未串接）"),
+      toggleMore: () => this.setState({ more: !s.more }),
+      moreOpen: s.more, moreExpanded: s.more ? "true" : "false",
+      moreLabel: s.more ? "收合" : "看更多",
+      chevronStyle: s.more ? "transform: rotate(180deg)" : "transform: none",
+      pickUp: setFb("up"), pickDown: setFb("down"),
+      upStyle: fb === "up" ? on : off, downStyle: fb === "down" ? on : off,
+      upPressed: fb === "up" ? "true" : "false", downPressed: fb === "down" ? "true" : "false",
+      showThanks: fb !== null,
+      thanksText: fb === "up" ? "收到，之後會多推薦這類商品" : "收到，之後會少推薦這類商品",
+
+      qHome: s.q === "home", qReady: s.q === "ready", qPlay: s.q === "play", qResult: s.q === "result", qLocked: s.q === "locked",
+      remaining: s.quizDone ? 0 : limit, streak: s.quizDone ? 7 : 6,
+      weekDone: TODAY + (s.quizDone ? 1 : 0), week,
+      dailyLimit: limit, seconds: this.secondsTotal / 1000, pointsPerCorrect: this.per,
+      wrongRuleText: policy === "全部歸零" ? "答錯即結束，本局行動值不予領取。"
+        : policy === "打五折" ? "答錯即結束，已累積行動值可領一半。"
+        : "答錯即結束，已累積的健康行動值仍可領。",
+      start: this.start, quitQuiz: this.quitQuiz, readyNum: s.readyNum,
+      qNum: Math.min(s.qIndex + 1, limit), qText: qq.t, explain: qq.e, hint: qq.h,
+      answerLabel: qq.a ? "是" : "非",
+      roundPoints: s.points, dots,
+      secLeft, ringOffset: (326.7 * (1 - ratio)).toFixed(1),
+      ringColor: urgent ? "#FF4D4F" : "#6D3FE0", ringTrack: urgent ? "#FFE7E7" : "#EFEAFF",
+      secColor: urgent ? "#CF1322" : "#2B2833",
+      ringAnim: urgent ? "pulse 0.6s ease-in-out infinite" : "none",
+      showCorrect: s.feedback === "correct", showWrong: s.feedback === "wrong" || s.feedback === "timeout",
+      wrongLabel: s.feedback === "timeout" ? "時間到！" : "答錯了！",
+      answerTrue: () => this.answer(true), answerFalse: () => this.answer(false),
+      claimable: this.claimablePoints(),
+      resultColor: cleared ? "#6D3FE0" : "#CF1322",
+      resultTitle: cleared ? limit + " 題全對 完賽！" : "挑戰結束",
+      resultSub: cleared ? "太強了，今日滿分完成" : "明天再來挑戰滿分",
+      claim: this.claim, resetQuiz: this.resetQuiz,
+    };
+  }
+}
+</script>
+</body>
+</html>

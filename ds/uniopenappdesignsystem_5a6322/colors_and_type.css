@@ -1,0 +1,211 @@
+/* =============================================================
+ * uniopen App Design System — Colors & Type
+ * Source: Figma "🦧 APP Design System (Copy).fig"
+ * ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;700&display=swap");
+
+:root {
+  /* ---------- Global Tokens: Purple (brand) ---------- */
+  --gt-purple-100: #F0ECFF;
+  --gt-purple-200: #DCD1FF;
+  --gt-purple-300: #C4B1FF;
+  --gt-purple-400: #A98DFF;
+  --gt-purple-500: #9B7BFF; /* uniopen brand color */
+  --gt-purple-600: #8660FF;
+  --gt-purple-700: #714EFF;
+  --gt-purple-800: #5A27F2;
+  --gt-purple-900: #430DCC;
+  --gt-purple-1000: #3400AC;
+
+  /* ---------- Global Tokens: Green (social / success) ---------- */
+  --gt-green-100: #E7FDD2;
+  --gt-green-200: #DCFCB6;
+  --gt-green-300: #C8FB8A;
+  --gt-green-400: #B3EE6B; /* Social main, success */
+  --gt-green-500: #9AE243;
+  --gt-green-600: #86CE2D;
+  --gt-green-700: #6EB714;
+  --gt-green-800: #519E0F;
+  --gt-green-900: #2B7E0D;
+  --gt-green-1000: #0D6408;
+
+  /* ---------- Global Tokens: Orange (warning / hot) ---------- */
+  --gt-orange-100: #FFF0E5;
+  --gt-orange-200: #FFE0CB;
+  --gt-orange-300: #FFD2B4;
+  --gt-orange-400: #FFBA8C;
+  --gt-orange-500: #FF9D5C;
+  --gt-orange-600: #FF8A3D;
+  --gt-orange-700: #F97824;
+  --gt-orange-800: #EE660C;
+  --gt-orange-900: #DA5700;
+  --gt-orange-1000: #B04600;
+
+  /* ---------- Global Tokens: Red (danger) ---------- */
+  --gt-red-100: #FFE5E7;
+  --gt-red-200: #FFCCD1;
+  --gt-red-300: #FFA9B2;
+  --gt-red-400: #FF8E99;
+  --gt-red-500: #FF717F;
+  --gt-red-600: #FF4C59; /* Danger */
+  --gt-red-700: #F11637;
+  --gt-red-800: #CF001F;
+  --gt-red-900: #A00033;
+  --gt-red-1000: #720532;
+
+  /* ---------- Grayscale / Neutral ---------- */
+  --gt-white: #FFFFFF;
+  --gt-black: #000000;
+  --gt-neutral-100: #FAFAFA;
+  --gt-neutral-200: #F5F5F5;
+  --gt-neutral-300: #E0E0E0;
+  --gt-neutral-400: #BDBDBD;
+  --gt-neutral-500: #9E9E9E;
+  --gt-neutral-600: #757575;
+  --gt-neutral-700: #616161;
+  --gt-neutral-800: #424242;
+  --gt-neutral-900: #212121;
+  --gt-neutral-1000: #000000;
+
+  /* ---------- Opacity tokens ---------- */
+  --gt-black-87: rgba(0,0,0,0.87);
+  --gt-black-60: rgba(0,0,0,0.60);
+  --gt-black-38: rgba(0,0,0,0.38);
+  --gt-black-15: rgba(0,0,0,0.15);
+  --gt-black-8:  rgba(0,0,0,0.08);
+  --gt-black-4:  rgba(0,0,0,0.04);
+  --gt-white-80: rgba(255,255,255,0.80);
+  --gt-white-60: rgba(255,255,255,0.60);
+  --gt-white-40: rgba(255,255,255,0.40);
+  --gt-white-20: rgba(255,255,255,0.20);
+  --gt-white-10: rgba(255,255,255,0.10);
+  --gt-white-5:  rgba(255,255,255,0.05);
+
+  /* ---------- Semantic: Brand ---------- */
+  --brand-primary: var(--gt-purple-500);
+  --brand-primary-hover: var(--gt-purple-600);
+  --brand-primary-press: var(--gt-purple-700);
+  --brand-primary-surface: var(--gt-purple-100);
+  --brand-accent: var(--gt-green-400); /* "social" lime */
+  --brand-accent-press: var(--gt-green-600);
+
+  /* ---------- Semantic: Foreground (text/icon) ---------- */
+  --fg-primary:   var(--gt-neutral-900); /* body, headings on light */
+  --fg-secondary: var(--gt-neutral-700);
+  --fg-tertiary:  var(--gt-neutral-500);
+  --fg-disabled:  var(--gt-neutral-400);
+  --fg-inverse:   var(--gt-white);
+  --fg-brand:     var(--gt-purple-600);
+  --fg-success:   var(--gt-green-700);
+  --fg-warning:   var(--gt-orange-700);
+  --fg-danger:    var(--gt-red-700);
+
+  /* ---------- Semantic: Background / Surface ---------- */
+  --bg-app:      var(--gt-neutral-100);
+  --bg-elevated: var(--gt-white);
+  --bg-subtle:   var(--gt-neutral-200);
+  --bg-sunken:   var(--gt-neutral-300);
+  --bg-inverse:  var(--gt-neutral-900);
+  --bg-brand:    var(--gt-purple-500);
+  --bg-accent:   var(--gt-green-400);
+  --bg-danger:   var(--gt-red-600);
+
+  /* ---------- Semantic: Border ---------- */
+  --border-subtle:  var(--gt-neutral-300);
+  --border-default: var(--gt-neutral-400);
+  --border-strong:  var(--gt-neutral-700);
+  --border-brand:   var(--gt-purple-500);
+  --border-accent:  var(--gt-green-400);
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 40px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadow system (from tokens "Shadow 20% / Dark Base 20%") ---------- */
+  --shadow-xs: 0 1px 2px rgba(66,66,66,0.08);
+  --shadow-sm: 0 2px 6px rgba(158,158,158,0.20);
+  --shadow-md: 0 4px 12px rgba(66,66,66,0.20), 0 1px 2px rgba(158,158,158,0.20);
+  --shadow-lg: 0 12px 28px rgba(66,66,66,0.24), 0 4px 8px rgba(158,158,158,0.20);
+  --shadow-brand: 0 6px 18px rgba(155,123,255,0.35);
+  --shadow-accent: 0 6px 18px rgba(179,238,107,0.45);
+
+  /* ---------- Spacing (4pt base) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 64px;
+
+  /* ---------- Font families ---------- */
+  --font-en: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  --font-tc: "Noto Sans TC", "PingFang TC", -apple-system, sans-serif;
+  --font-sys: var(--font-en), var(--font-tc);
+
+  /* ---------- Type scale (from Text Style page) ---------- */
+  /* Display — used on covers */
+  --type-display-size: 120px;
+  --type-display-weight: 700;
+  --type-display-lh: 1.15;
+
+  /* Headings — Poppins Bold / Noto Bold */
+  --h1-size: 24px;  --h1-weight: 700; --h1-lh: 1.3; /* @kind font */
+  --h2-size: 20px;  --h2-weight: 700; --h2-lh: 1.3; /* @kind font */
+  --h3-size: 17px;  --h3-weight: 700; --h3-lh: 1.3; /* @kind font */
+
+  /* Body */
+  --b1-size: 16px;  --b1-weight: 400; --b1-lh: 1.5; /* @kind font */
+  --b1b-weight: 700;
+  --b2-size: 14px;  --b2-weight: 400; --b2-lh: 1.5; /* @kind font */
+  --b2b-weight: 700;
+  --b3-size: 12px;  --b3-weight: 400; --b3-lh: 1.45; /* @kind font */
+  --b3b-weight: 700;
+
+  /* Caption / meta */
+  --caption-size: 11px; --caption-weight: 400; --caption-lh: 1.45; /* @kind font */
+  --caption-bold-weight: 700;
+
+  /* Count (Concert One — playful numeric) */
+  --count-size: 26px; --count-weight: 400; --count-lh: 1.0; /* @kind font */
+}
+
+/* -------------------- Semantic element defaults -------------------- */
+html, body {
+  font-family: var(--font-sys);
+  color: var(--fg-primary);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font: var(--h1-weight) var(--h1-size)/var(--h1-lh) var(--font-en); letter-spacing: -0.01em; margin: 0; }
+h2 { font: var(--h2-weight) var(--h2-size)/var(--h2-lh) var(--font-en); margin: 0; }
+h3 { font: var(--h3-weight) var(--h3-size)/var(--h3-lh) var(--font-en); margin: 0; }
+
+p  { font: var(--b1-weight) var(--b1-size)/var(--b1-lh) var(--font-sys); margin: 0; }
+small { font: var(--b3-weight) var(--b3-size)/var(--b3-lh) var(--font-sys); color: var(--fg-secondary); }
+
+.t-b1   { font: var(--b1-weight)  var(--b1-size)/var(--b1-lh)  var(--font-sys); }
+.t-b1b  { font: var(--b1b-weight) var(--b1-size)/var(--b1-lh)  var(--font-sys); }
+.t-b2   { font: var(--b2-weight)  var(--b2-size)/var(--b2-lh)  var(--font-sys); }
+.t-b2b  { font: var(--b2b-weight) var(--b2-size)/var(--b2-lh)  var(--font-sys); }
+.t-b3   { font: var(--b3-weight)  var(--b3-size)/var(--b3-lh)  var(--font-sys); }
+.t-b3b  { font: var(--b3b-weight) var(--b3-size)/var(--b3-lh)  var(--font-sys); }
+.t-caption      { font: var(--caption-weight)      var(--caption-size)/var(--caption-lh) var(--font-sys); color: var(--fg-secondary); }
+.t-caption-bold { font: var(--caption-bold-weight) var(--caption-size)/var(--caption-lh) var(--font-sys); }
+.t-count { font: var(--count-weight) var(--count-size)/var(--count-lh) "Concert One", var(--font-en); }
+
+code, kbd, pre {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}
